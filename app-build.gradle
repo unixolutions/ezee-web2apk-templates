@@ -1,0 +1,77 @@
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+{{GOOGLE_SERVICES_PLUGIN}}
+
+android {
+    namespace         '{{PACKAGE_NAME}}'
+    compileSdk         {{TARGET_SDK}}
+    buildToolsVersion "{{BUILD_TOOLS_VERSION}}"
+
+    defaultConfig {
+        applicationId  '{{PACKAGE_NAME}}'
+        minSdk          {{MIN_SDK}}
+        targetSdk       {{TARGET_SDK}}
+        versionCode     {{VERSION_CODE}}
+        versionName    '{{VERSION_NAME}}'
+
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+
+        // For file upload support
+        multiDexEnabled true
+    }
+
+    {{SIGNING_CONFIGS}}
+
+    {{BUILD_TYPES_RELEASE}}
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+
+    packagingOptions {
+        resources {
+            excludes += ['/META-INF/{AL2.0,LGPL2.1}']
+        }
+    }
+}
+
+dependencies {
+    // AndroidX core
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.multidex:multidex:2.0.1'
+
+    // WebView
+    implementation 'androidx.webkit:webkit:1.11.0'
+
+    // SwipeRefreshLayout (Pull-to-Refresh)
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+
+    // AdMob (injected when enabled)
+    {{ADMOB_DEPENDENCY}}
+
+    // ViewPager2 (injected when intro slides are enabled)
+    {{VIEWPAGER2_DEPENDENCY}}
+
+    // Firebase Cloud Messaging (injected when enabled)
+    {{FCM_DEPENDENCY}}
+
+    // DrawerLayout (injected when side drawer is enabled)
+    {{DRAWER_DEPENDENCY}}
+
+    // Testing
+    testImplementation         'junit:junit:4.13.2'
+    androidTestImplementation  'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation  'androidx.test.espresso:espresso-core:3.6.1'
+}
